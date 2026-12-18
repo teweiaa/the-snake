@@ -1,4 +1,4 @@
-from random import choice, randint
+from random import randint
 
 import pygame
 
@@ -65,7 +65,7 @@ class Apple(GameObject):
         self.randomize_position()
 
     def randomize_position(self):
-        """Установить яблоко в случайную позицию на игровом поле."""
+        """Поставить яблоко в случайную позицию на игровом поле."""
         self.position = (randint(0, GRID_WIDTH - 1) * GRID_SIZE,
                          randint(0, GRID_HEIGHT - 1) * GRID_SIZE)
 
@@ -77,7 +77,7 @@ class Apple(GameObject):
 
 
 class Snake(GameObject):
-    """Змейка, управляющая сегментами на игровом поле."""
+    """Змейка на игровом поле."""
 
     def __init__(self, body_color):
         super().__init__(body_color)
@@ -110,7 +110,6 @@ class Snake(GameObject):
             self.last = self.positions.pop()
         else:
             self.last = None
-
 
     def draw(self):
         """Отрисовать змейку на игровом поле."""
@@ -184,6 +183,7 @@ def main():
         apple.draw()
         pygame.display.update()
 
+
 if __name__ == '__main__':
     main()
 
@@ -222,9 +222,11 @@ if __name__ == '__main__':
 #                 game_object.next_direction = UP
 #             elif event.key == pygame.K_DOWN and game_object.direction != UP:
 #                 game_object.next_direction = DOWN
-#             elif event.key == pygame.K_LEFT and game_object.direction != RIGHT:
+#             elif (event.key == pygame.K_LEFT
+#                   and game_object.direction != RIGHT):
 #                 game_object.next_direction = LEFT
-#             elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
+#             elif (event.key == pygame.K_RIGHT
+#                   and game_object.direction != LEFT):
 #                 game_object.next_direction = RIGHT
 
 # Метод обновления направления после нажатия на кнопку
