@@ -45,8 +45,8 @@ class GameObject:
 
     def __init__(
         self,
-        body_color,
-        position=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2),
+        body_color=None,
+        position=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
     ):
         self.body_color = body_color
         self.position = position
@@ -59,8 +59,8 @@ class GameObject:
 class Apple(GameObject):
     """Яблоко на игровом поле."""
 
-    def __init__(self, body_color):
-        super().__init__(body_color)
+    def __init__(self):
+        super().__init__()
         self.body_color = APPLE_COLOR
         self.randomize_position()
 
@@ -79,8 +79,8 @@ class Apple(GameObject):
 class Snake(GameObject):
     """Змейка на игровом поле."""
 
-    def __init__(self, body_color):
-        super().__init__(body_color)
+    def __init__(self):
+        super().__init__()
         self.positions = [self.position]
         self.body_color = SNAKE_COLOR
         self.length = 1
@@ -163,8 +163,8 @@ def main():
     # Инициализация PyGame:
     pygame.init()
     # Тут нужно создать экземпляры классов.
-    snake = Snake(SNAKE_COLOR)   # создали змейку
-    apple = Apple(APPLE_COLOR)  # создали яблоко
+    snake = Snake()   # создали змейку
+    apple = Apple()  # создали яблоко
 
     while True:
         clock.tick(SPEED)
